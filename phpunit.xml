@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_NAME" value="Laravel Webhook Hub" force="true"/>
+        <env name="APP_KEY" value="base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+        <env name="BROADCAST_CONNECTION" value="null" force="true"/>
+        <env name="CACHE_STORE" value="redis" force="true"/>
+        <env name="DB_CONNECTION" value="pgsql" force="true"/>
+        <env name="DB_DATABASE" value="webhook_hub_test" force="true"/>
+        <env name="LOG_CHANNEL" value="null" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="redis" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="ALLOW_PRIVATE_ENDPOINTS" value="false" force="true"/>
+        <env name="SSRF_ALLOWED_HOSTS" value="" force="true"/>
+        <env name="WEBHOOK_HUB_BACKOFF_JITTER_PERCENT" value="0" force="true"/>
+        <env name="WEBHOOK_HUB_INBOUND_RATE_LIMIT" value="120" force="true"/>
+        <env name="WEBHOOK_HUB_API_RATE_LIMIT" value="60" force="true"/>
+        <env name="ADMIN_EMAIL" value="admin@example.test" force="true"/>
+        <env name="ADMIN_PASSWORD" value="demo-admin-password" force="true"/>
+    </php>
+</phpunit>

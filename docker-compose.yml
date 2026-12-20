@@ -1,0 +1,204 @@
+name: laravel-webhook-hub
+
+x-app-env: &app-env
+  APP_NAME: "Laravel Webhook Hub"
+  APP_ENV: local
+  APP_KEY: ${APP_KEY:-base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=}
+  APP_DEBUG: ${APP_DEBUG:-true}
+  APP_URL: http://localhost:${APP_PORT:-18088}
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_DATABASE: webhook_hub
+  DB_USERNAME: webhook
+  DB_PASSWORD: webhook
+  REDIS_CLIENT: phpredis
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  CACHE_STORE: redis
+  SESSION_DRIVER: redis
+  QUEUE_CONNECTION: redis
+  BROADCAST_CONNECTION: "null"
+  MAIL_MAILER: array
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.test}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-demo-admin-password}
+  DEMO_TENANT_NAME: ${DEMO_TENANT_NAME:-Demo Tenant}
+  DEMO_SOURCE_SLUG: ${DEMO_SOURCE_SLUG:-demo}
+  DEMO_INBOUND_SECRET: ${DEMO_INBOUND_SECRET:-demo-inbound-secret}
+  DEMO_OUTBOUND_SECRET: ${DEMO_OUTBOUND_SECRET:-demo-outbound-secret}
+  DEMO_OUTBOUND_URL: ${DEMO_OUTBOUND_URL:-http://mock-provider:8080/webhook}
+  ALLOW_PRIVATE_ENDPOINTS: ${ALLOW_PRIVATE_ENDPOINTS:-true}
+  SSRF_ALLOWED_HOSTS: ${SSRF_ALLOWED_HOSTS:-mock-provider}
+  WEBHOOK_HUB_INBOUND_MAX_ATTEMPTS: ${WEBHOOK_HUB_INBOUND_MAX_ATTEMPTS:-5}
+  WEBHOOK_HUB_INBOUND_BACKOFF: ${WEBHOOK_HUB_INBOUND_BACKOFF:-10,30,60,180,600}
+  WEBHOOK_HUB_OUTBOUND_MAX_ATTEMPTS: ${WEBHOOK_HUB_OUTBOUND_MAX_ATTEMPTS:-5}
+  WEBHOOK_HUB_OUTBOUND_BACKOFF: ${WEBHOOK_HUB_OUTBOUND_BACKOFF:-5,30,120,600,1800}
+  WEBHOOK_HUB_BACKOFF_JITTER_PERCENT: ${WEBHOOK_HUB_BACKOFF_JITTER_PERCENT:-20}
+  WEBHOOK_HUB_RETENTION_DAYS: ${WEBHOOK_HUB_RETENTION_DAYS:-30}
+  WEBHOOK_HUB_STALE_AFTER_MINUTES: ${WEBHOOK_HUB_STALE_AFTER_MINUTES:-10}
+
+x-app-image: &app-image
+  image: laravel-webhook-hub:local
+  build:
+    context: .
+    target: runtime
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: webhook
+      POSTGRES_PASSWORD: webhook
+      POSTGRES_DB: webhook_hub
+    ports:
+      - "${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U webhook -d webhook_hub"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-16379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mock-provider:
+    <<: *app-image
+    command: ["php", "-S", "0.0.0.0:8080", "/app/docker/mock-provider/router.php"]
+    environment:
+      MOCK_PROVIDER_SECRET: ${DEMO_OUTBOUND_SECRET:-demo-outbound-secret}
+      MOCK_PROVIDER_STATE_FILE: /tmp/mock-provider-state.json
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "${MOCK_PROVIDER_PORT:-18089}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+    restart: unless-stopped
+
+  init:
+    <<: *app-image
+    command: ["/bin/sh", "-c", "php artisan migrate --force && php artisan db:seed --force"]
+    environment:
+      <<: *app-env
+      APP_ENV: local
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mock-provider:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    <<: *app-image
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+    environment:
+      <<: *app-env
+    ports:
+      - "${APP_PORT:-18088}:8000"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8000/up || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  horizon:
+    <<: *app-image
+    command: ["php", "artisan", "horizon"]
+    environment:
+      <<: *app-env
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "php artisan horizon:status | grep -q running"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  scheduler:
+    <<: *app-image
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      <<: *app-env
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  test:
+    profiles: ["tools"]
+    image: laravel-webhook-hub:dev
+    build:
+      context: .
+      target: development
+    command: ["php", "artisan", "test"]
+    environment:
+      <<: *app-env
+      APP_ENV: testing
+      APP_DEBUG: "true"
+      APP_KEY: base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+      LOG_CHANNEL: "null"
+      DB_DATABASE: webhook_hub_test
+      SESSION_DRIVER: array
+      ALLOW_PRIVATE_ENDPOINTS: "false"
+      SSRF_ALLOWED_HOSTS: ""
+      ADMIN_EMAIL: admin@example.test
+      ADMIN_PASSWORD: demo-admin-password
+      DEMO_TENANT_NAME: Demo Tenant
+      DEMO_SOURCE_SLUG: demo
+      DEMO_INBOUND_SECRET: demo-inbound-secret
+      DEMO_OUTBOUND_SECRET: demo-outbound-secret
+      DEMO_OUTBOUND_URL: http://mock-provider:8080/webhook
+      WEBHOOK_HUB_INBOUND_RATE_LIMIT: "120"
+      WEBHOOK_HUB_API_RATE_LIMIT: "60"
+      WEBHOOK_HUB_INBOUND_MAX_ATTEMPTS: "5"
+      WEBHOOK_HUB_INBOUND_BACKOFF: 10,30,60,180,600
+      WEBHOOK_HUB_OUTBOUND_MAX_ATTEMPTS: "5"
+      WEBHOOK_HUB_OUTBOUND_BACKOFF: 5,30,120,600,1800
+      WEBHOOK_HUB_BACKOFF_JITTER_PERCENT: "0"
+      WEBHOOK_HUB_RETENTION_DAYS: "30"
+      WEBHOOK_HUB_STALE_AFTER_MINUTES: "10"
+    volumes:
+      - ./.env.example:/app/.env.testing:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: "no"
+
+  adminer:
+    image: adminer:4
+    profiles: ["adminer"]
+    ports:
+      - "${ADMINER_PORT:-18090}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,453 @@
+$ make demo
+bash scripts/demo.sh
+
+== 1/7 Starting the stack (build, migrations, seeders, health checks) ==
+time="2026-12-20T16:47:45Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [mock-provider internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.45kB 0.0s done
+#1 DONE 0.0s
+
+#2 [mock-provider] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.2s
+
+#3 [mock-provider] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.2s done
+#3 DONE 0.2s
+
+#3 [mock-provider] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [mock-provider internal] load metadata for docker.io/library/alpine:3.25
+#4 DONE 2.2s
+
+#5 [mock-provider internal] load .dockerignore
+#5 transferring context: 276B done
+#5 DONE 0.0s
+
+#6 [mock-provider base 1/5] FROM docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+#6 resolve docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e 0.1s done
+#6 DONE 0.1s
+
+#7 [mock-provider internal] load build context
+#7 transferring context: 11.90kB 0.0s done
+#7 DONE 0.1s
+
+#8 [mock-provider base 3/5] COPY docker/php/php.ini /etc/php84/conf.d/98-app.ini
+#8 CACHED
+
+#9 [mock-provider base 4/5] COPY docker/php/opcache.ini /etc/php84/conf.d/99-opcache.ini
+#9 CACHED
+
+#10 [mock-provider base 2/5] RUN apk add --no-cache         bash         curl         icu-libs         libpq         php84         php84-ctype         php84-curl         php84-dom         php84-fileinfo         php84-iconv         php84-intl         php84-mbstring         php84-opcache         php84-openssl         php84-pcntl         php84-pdo_pgsql         php84-pecl-igbinary         php84-pecl-msgpack         php84-pecl-redis         php84-zip         php84-phar         php84-posix         php84-session         php84-simplexml         php84-sodium         php84-tokenizer         php84-xml         php84-xmlreader         php84-xmlwriter         unzip     && ln -sf /usr/bin/php84 /usr/bin/php     && ln -sf /usr/bin/php84 /usr/local/bin/php     && addgroup -g 10001 -S app     && adduser -S -D -H -u 10001 -G app -h /app app     && mkdir -p /app
+#10 CACHED
+
+#11 [mock-provider base 5/5] WORKDIR /app
+#11 CACHED
+
+#12 [mock-provider with-composer 1/1] RUN curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php     && php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet     && rm /tmp/composer-setup.php
+#12 CACHED
+
+#13 [mock-provider vendor 1/4] COPY composer.json composer.lock* ./
+#13 CACHED
+
+#14 [mock-provider vendor 2/4] RUN composer install         --no-dev         --no-interaction         --no-progress         --prefer-dist         --no-scripts         --no-autoloader
+#14 CACHED
+
+#15 [mock-provider vendor 3/4] COPY . .
+#15 DONE 0.2s
+
+#16 [mock-provider vendor 4/4] RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction     && APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=        php artisan filament:assets --ansi
+#16 1.914 Generating optimized autoload files (authoritative)
+#16 14.23 > Illuminate\Foundation\ComposerScripts::postAutoloadDump
+#16 14.38 > @php artisan package:discover --ansi
+#16 16.79 
+#16 16.79   [37;44m INFO [39;49m Discovering packages.  
+#16 16.79 
+#16 16.80   anourvalar/eloquent-serialize [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.81   blade-ui-kit/blade-heroicons [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.81   blade-ui-kit/blade-icons [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.82   filament/actions [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.82   filament/filament [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.82   filament/forms [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.83   filament/infolists [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.84   filament/notifications [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.84   filament/query-builder [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.84   filament/schemas [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.85   filament/support [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.85   filament/tables [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.86   filament/widgets [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.86   kirschbaum-development/eloquent-power-joins [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.87   laravel/horizon [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.87   laravel/sanctum [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.87   laravel/sentinel [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.88   laravel/tinker [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.88   livewire/livewire [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.89   nesbot/carbon [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.89   nunomaduro/termwind [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.90   ryangjchandler/blade-capture-directive [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#16 16.90 
+#16 16.96 Generated optimized autoload files (authoritative) containing 7261 classes
+#16 18.74   [90m⇂ public/js/filament/forms/components/builder.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/checkbox-list.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/code-editor.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/color-picker.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/date-time-picker.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/file-upload.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/js-field.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/key-value.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/markdown-editor.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/repeater.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/rich-editor.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/select.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/slider.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/tags-input.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/textarea.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/text-input/password-reveal.js[39m  
+#16 18.74   [90m⇂ public/js/filament/forms/components/toggle-buttons.js[39m  
+#16 18.74   [90m⇂ public/js/filament/schemas/components/actions.js[39m  
+#16 18.74   [90m⇂ public/js/filament/schemas/components/js-component.js[39m  
+#16 18.74   [90m⇂ public/js/filament/schemas/components/tabs.js[39m  
+#16 18.74   [90m⇂ public/js/filament/schemas/components/wizard.js[39m  
+#16 18.74   [90m⇂ public/js/filament/tables/components/columns/checkbox.js[39m  
+#16 18.74   [90m⇂ public/js/filament/tables/components/columns/select.js[39m  
+#16 18.74   [90m⇂ public/js/filament/tables/components/columns/text-input.js[39m  
+#16 18.74   [90m⇂ public/js/filament/tables/components/columns/toggle.js[39m  
+#16 18.74   [90m⇂ public/js/filament/widgets/components/chart.js[39m  
+#16 18.74   [90m⇂ public/js/filament/widgets/components/js-widget.js[39m  
+#16 18.74   [90m⇂ public/js/filament/widgets/components/stats-overview/stat/chart.js[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/index.css[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-cyrillic-ext-wght-normal-RDJLJC7W.woff2[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-cyrillic-wght-normal-AEIMKLZJ.woff2[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-greek-ext-wght-normal-VYKKCRCB.woff2[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-greek-wght-normal-BLU4I5SU.woff2[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-latin-ext-wght-normal-UHIVCJJC.woff2[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-latin-wght-normal-BYOWESKO.woff2[39m  
+#16 18.74   [90m⇂ public/fonts/filament/filament/inter/inter-vietnamese-wght-normal-WBZBF442.woff2[39m  
+#16 18.74   [90m⇂ public/js/filament/actions/actions.js[39m  
+#16 18.74   [90m⇂ public/js/filament/filament/app.js[39m  
+#16 18.74   [90m⇂ public/js/filament/filament/echo.js[39m  
+#16 18.74   [90m⇂ public/js/filament/notifications/notifications.js[39m  
+#16 18.74   [90m⇂ public/js/filament/schemas/schemas.js[39m  
+#16 18.74   [90m⇂ public/js/filament/support/support.js[39m  
+#16 18.74   [90m⇂ public/js/filament/tables/tables.js[39m  
+#16 18.74   [90m⇂ public/css/filament/filament/app.css[39m  
+#16 18.75 
+#16 18.75   [37;44m INFO [39;49m Successfully published assets!  
+#16 18.75 
+#16 DONE 19.0s
+
+#11 [mock-provider base 5/5] WORKDIR /app
+#11 CACHED
+
+#17 [mock-provider runtime 1/2] COPY --from=vendor /app /app
+#17 DONE 13.9s
+
+#18 [mock-provider runtime 2/2] RUN chown -R app:app /app/storage /app/bootstrap/cache     && mkdir -p /app/storage/framework/cache /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs     && chown -R app:app /app/storage
+#18 DONE 1.1s
+
+#19 [mock-provider] exporting to image
+#19 exporting layers
+#19 exporting layers 12.9s done
+#19 exporting manifest sha256:6bf891772f64aa1499dab85ea891988c7e9813be4fbdeb9e7d0edbb7d8b8b348 0.0s done
+#19 exporting config sha256:9a1f451279d5e9c551ebf27a1320ef811934a7e66fe3021f783f7ca9f810c005 0.0s done
+#19 exporting attestation manifest sha256:5eb0e749c7b13e7c00792cd28604680aaed01fe86211437033580795edfe039c 0.0s done
+#19 exporting manifest list sha256:0f7f9f32444062af86f05157abb0221942019c5ace4710a027612cc1b4a57b60 0.0s done
+#19 naming to docker.io/library/laravel-webhook-hub:local done
+#19 unpacking to docker.io/library/laravel-webhook-hub:local
+#19 unpacking to docker.io/library/laravel-webhook-hub:local 14.9s done
+#19 DONE 28.1s
+
+#20 [mock-provider] resolving provenance for metadata file
+#20 DONE 0.1s
+
+#21 [init internal] load build definition from Dockerfile
+#21 transferring dockerfile: 3.45kB done
+#21 DONE 0.0s
+
+#2 [init] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 2.0s
+
+#3 [init] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.1s done
+#3 CACHED
+
+#4 [init internal] load metadata for docker.io/library/alpine:3.25
+#4 DONE 2.9s
+
+#22 [init internal] load .dockerignore
+#22 transferring context: 276B 0.0s done
+#22 DONE 0.0s
+
+#23 [init internal] load build context
+#23 DONE 0.0s
+
+#6 [init base 1/5] FROM docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+#6 resolve docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e 0.1s done
+#6 DONE 0.2s
+
+#23 [init internal] load build context
+#23 transferring context: 11.40kB 0.1s done
+#23 DONE 0.1s
+
+#24 [init base 4/5] COPY docker/php/opcache.ini /etc/php84/conf.d/99-opcache.ini
+#24 CACHED
+
+#25 [init vendor 1/4] COPY composer.json composer.lock* ./
+#25 CACHED
+
+#26 [init base 5/5] WORKDIR /app
+#26 CACHED
+
+#27 [init vendor 2/4] RUN composer install         --no-dev         --no-interaction         --no-progress         --prefer-dist         --no-scripts         --no-autoloader
+#27 CACHED
+
+#10 [init base 2/5] RUN apk add --no-cache         bash         curl         icu-libs         libpq         php84         php84-ctype         php84-curl         php84-dom         php84-fileinfo         php84-iconv         php84-intl         php84-mbstring         php84-opcache         php84-openssl         php84-pcntl         php84-pdo_pgsql         php84-pecl-igbinary         php84-pecl-msgpack         php84-pecl-redis         php84-zip         php84-phar         php84-posix         php84-session         php84-simplexml         php84-sodium         php84-tokenizer         php84-xml         php84-xmlreader         php84-xmlwriter         unzip     && ln -sf /usr/bin/php84 /usr/bin/php     && ln -sf /usr/bin/php84 /usr/local/bin/php     && addgroup -g 10001 -S app     && adduser -S -D -H -u 10001 -G app -h /app app     && mkdir -p /app
+#10 CACHED
+
+#28 [init base 3/5] COPY docker/php/php.ini /etc/php84/conf.d/98-app.ini
+#28 CACHED
+
+#29 [init vendor 4/4] RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction     && APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=        php artisan filament:assets --ansi
+#29 CACHED
+
+#30 [init with-composer 1/1] RUN curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php     && php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet     && rm /tmp/composer-setup.php
+#30 CACHED
+
+#31 [init vendor 3/4] COPY . .
+#31 CACHED
+
+#32 [init runtime 1/2] COPY --from=vendor /app /app
+#32 CACHED
+
+#33 [init runtime 2/2] RUN chown -R app:app /app/storage /app/bootstrap/cache     && mkdir -p /app/storage/framework/cache /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs     && chown -R app:app /app/storage
+#33 CACHED
+
+#34 [init] exporting to image
+#34 exporting layers 0.0s done
+#34 exporting manifest sha256:3ea166c0d8c40ef4d5982fce3b32d319ce7dac84612f5ad21d63ecbb1eaefbb1 0.0s done
+#34 exporting config sha256:4032ca1b61ffc06bc0b71739011cdd3a12fd710eb55a541ff587a2384e24096c 0.0s done
+#34 exporting attestation manifest sha256:c0614a51ae45c6e67700456f00874072fdeaaa72a28dee7e20effd20c4a9911c 0.0s done
+#34 exporting manifest list sha256:88d7ab07b18cf76d6164bbae9396c3907f19d6613c81f51b930ebbc2e6bfaebb 0.0s done
+#34 naming to docker.io/library/laravel-webhook-hub:local done
+#34 unpacking to docker.io/library/laravel-webhook-hub:local 0.1s done
+#34 DONE 0.3s
+
+#35 [init] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [horizon internal] load build definition from Dockerfile
+#36 transferring dockerfile: 3.45kB 0.0s done
+#36 DONE 0.0s
+
+#37 [app internal] load build definition from Dockerfile
+#37 transferring dockerfile: 3.45kB 0.0s done
+#37 DONE 0.0s
+
+#38 [scheduler internal] load build definition from Dockerfile
+#38 transferring dockerfile: 3.45kB 0.0s done
+#38 DONE 0.1s
+
+#2 [app] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 2.4s
+
+#3 [horizon] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.1s done
+#3 CACHED
+
+#4 [horizon internal] load metadata for docker.io/library/alpine:3.25
+#4 DONE 3.3s
+
+#39 [app internal] load .dockerignore
+#39 transferring context: 276B 0.0s done
+#39 DONE 0.0s
+
+#40 [scheduler internal] load .dockerignore
+#40 transferring context: 276B 0.0s done
+#40 DONE 0.1s
+
+#41 [horizon internal] load .dockerignore
+#41 transferring context: 276B 0.0s done
+#41 DONE 0.1s
+
+#6 [scheduler base 1/5] FROM docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+#6 resolve docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e 0.1s done
+#6 DONE 0.3s
+
+#42 [app internal] load build context
+#42 transferring context: 85.16kB 0.2s done
+#42 DONE 0.2s
+
+#43 [horizon internal] load build context
+#43 transferring context: 11.40kB 0.2s done
+#43 DONE 0.2s
+
+#44 [scheduler internal] load build context
+#44 transferring context: 85.16kB 0.2s done
+#44 DONE 0.2s
+
+#45 [horizon base 4/5] COPY docker/php/opcache.ini /etc/php84/conf.d/99-opcache.ini
+#45 CACHED
+
+#46 [horizon runtime 1/2] COPY --from=vendor /app /app
+#46 CACHED
+
+#47 [horizon base 3/5] COPY docker/php/php.ini /etc/php84/conf.d/98-app.ini
+#47 CACHED
+
+#48 [horizon base 5/5] WORKDIR /app
+#48 CACHED
+
+#49 [horizon with-composer 1/1] RUN curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php     && php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer --quiet     && rm /tmp/composer-setup.php
+#49 CACHED
+
+#50 [horizon vendor 1/4] COPY composer.json composer.lock* ./
+#50 CACHED
+
+#51 [horizon vendor 4/4] RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction     && APP_KEY=base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=        php artisan filament:assets --ansi
+#51 CACHED
+
+#10 [horizon base 2/5] RUN apk add --no-cache         bash         curl         icu-libs         libpq         php84         php84-ctype         php84-curl         php84-dom         php84-fileinfo         php84-iconv         php84-intl         php84-mbstring         php84-opcache         php84-openssl         php84-pcntl         php84-pdo_pgsql         php84-pecl-igbinary         php84-pecl-msgpack         php84-pecl-redis         php84-zip         php84-phar         php84-posix         php84-session         php84-simplexml         php84-sodium         php84-tokenizer         php84-xml         php84-xmlreader         php84-xmlwriter         unzip     && ln -sf /usr/bin/php84 /usr/bin/php     && ln -sf /usr/bin/php84 /usr/local/bin/php     && addgroup -g 10001 -S app     && adduser -S -D -H -u 10001 -G app -h /app app     && mkdir -p /app
+#10 CACHED
+
+#52 [horizon vendor 2/4] RUN composer install         --no-dev         --no-interaction         --no-progress         --prefer-dist         --no-scripts         --no-autoloader
+#52 CACHED
+
+#53 [horizon vendor 3/4] COPY . .
+#53 CACHED
+
+#54 [horizon runtime 2/2] RUN chown -R app:app /app/storage /app/bootstrap/cache     && mkdir -p /app/storage/framework/cache /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs     && chown -R app:app /app/storage
+#54 CACHED
+
+#55 [scheduler] exporting to image
+#55 exporting layers 0.0s done
+#55 exporting manifest sha256:0c1bf4019fd4372445c934aff42e05dbf32f2bca78713f9878b54a892d41b0fb 0.0s done
+#55 exporting config sha256:1705457c5d22fbfe76fa4de29766c9c21c52988c8f462d9ac8e7cd3d0f13928a 0.0s done
+#55 exporting attestation manifest sha256:295687a6b6c8ded99f80e0ae300eb48ee152e5ab8148fa414b439e2bcbe92148 0.1s done
+#55 exporting manifest list sha256:5c1a94f81441783618abddc335e36ddba7296b6de5ff89f80b57df469702b99d
+#55 exporting manifest list sha256:5c1a94f81441783618abddc335e36ddba7296b6de5ff89f80b57df469702b99d 0.0s done
+#55 naming to docker.io/library/laravel-webhook-hub:local 0.0s done
+#55 unpacking to docker.io/library/laravel-webhook-hub:local 0.1s done
+#55 DONE 0.4s
+
+#56 [app] exporting to image
+#56 exporting layers 0.0s done
+#56 exporting manifest sha256:01c62a16532586e77a778610c2c690fe04658a8cd209a1a94daeb66fe398527e 0.0s done
+#56 exporting config sha256:f72ec85fe95f490a10175a0f134e21c2e263f08dfc30bafe4a59c3de638ef602 0.0s done
+#56 exporting attestation manifest sha256:bb77b3c45ceacadfa4cb1c40d2f2d974af232b2dd93b3d45cc52658b8449333f 0.1s done
+#56 exporting manifest list sha256:fd3d44a076cf1c43b0c55f736b3d779ef2725bba40b33c0a274b772888739d5c 0.0s done
+#56 naming to docker.io/library/laravel-webhook-hub:local 0.0s done
+#56 unpacking to docker.io/library/laravel-webhook-hub:local 0.1s done
+#56 DONE 0.3s
+
+#57 [horizon] exporting to image
+#57 exporting layers 0.0s done
+#57 exporting manifest sha256:db2d70575766bc821c636528db63cee070e44ae7caf5c654ec49e09e993a5f8a 0.0s done
+#57 exporting config sha256:c807fd06cdd8d5d3e9bffd12ce8a1e175927f9a0e2a560490289fbdf87d36166 0.1s done
+#57 exporting attestation manifest sha256:b92ec5dba49fa4d8e303d1d97d099aeda7cde105d4a2fba5e0e00eb8c2d9b907 0.1s done
+#57 exporting manifest list sha256:78c781e9fdd18603c4cda5c31ff5181b358b51917eadb6f2ce118b967305e360 0.0s done
+#57 naming to docker.io/library/laravel-webhook-hub:local done
+#57 unpacking to docker.io/library/laravel-webhook-hub:local 0.1s done
+#57 DONE 0.5s
+
+#58 [app] resolving provenance for metadata file
+#58 DONE 0.3s
+
+#59 [scheduler] resolving provenance for metadata file
+#59 DONE 0.2s
+
+#60 [horizon] resolving provenance for metadata file
+#60 DONE 0.0s
+ app  Built
+ horizon  Built
+ init  Built
+ mock-provider  Built
+ scheduler  Built
+ Network laravel-webhook-hub_default  Creating
+ Network laravel-webhook-hub_default  Created
+ Volume laravel-webhook-hub_pgdata  Creating
+ Volume laravel-webhook-hub_pgdata  Created
+ Container laravel-webhook-hub-postgres-1  Creating
+ Container laravel-webhook-hub-mock-provider-1  Creating
+ Container laravel-webhook-hub-redis-1  Creating
+ Container laravel-webhook-hub-mock-provider-1  Created
+ Container laravel-webhook-hub-redis-1  Created
+ Container laravel-webhook-hub-postgres-1  Created
+ Container laravel-webhook-hub-init-1  Creating
+ Container laravel-webhook-hub-init-1  Created
+ Container laravel-webhook-hub-app-1  Creating
+ Container laravel-webhook-hub-scheduler-1  Creating
+ Container laravel-webhook-hub-horizon-1  Creating
+ Container laravel-webhook-hub-scheduler-1  Created
+ Container laravel-webhook-hub-app-1  Created
+ Container laravel-webhook-hub-horizon-1  Created
+ Container laravel-webhook-hub-redis-1  Starting
+ Container laravel-webhook-hub-mock-provider-1  Starting
+ Container laravel-webhook-hub-postgres-1  Starting
+ Container laravel-webhook-hub-postgres-1  Started
+ Container laravel-webhook-hub-mock-provider-1  Started
+ Container laravel-webhook-hub-redis-1  Started
+ Container laravel-webhook-hub-postgres-1  Waiting
+ Container laravel-webhook-hub-redis-1  Waiting
+ Container laravel-webhook-hub-mock-provider-1  Waiting
+ Container laravel-webhook-hub-redis-1  Healthy
+ Container laravel-webhook-hub-mock-provider-1  Healthy
+ Container laravel-webhook-hub-postgres-1  Healthy
+ Container laravel-webhook-hub-init-1  Starting
+ Container laravel-webhook-hub-init-1  Started
+ Container laravel-webhook-hub-init-1  Waiting
+ Container laravel-webhook-hub-init-1  Waiting
+ Container laravel-webhook-hub-init-1  Waiting
+ Container laravel-webhook-hub-init-1  Exited
+ Container laravel-webhook-hub-app-1  Starting
+ Container laravel-webhook-hub-init-1  Exited
+ Container laravel-webhook-hub-scheduler-1  Starting
+ Container laravel-webhook-hub-init-1  Exited
+ Container laravel-webhook-hub-horizon-1  Starting
+ Container laravel-webhook-hub-scheduler-1  Started
+ Container laravel-webhook-hub-horizon-1  Started
+ Container laravel-webhook-hub-app-1  Started
+OK: stack is up: app=http://127.0.0.1:18088, mock-provider=http://127.0.0.1:18089, Horizon and scheduler running
+
+== 2/7 Signed order.paid -> 202, event processed, order created, outbound delivered ==
+POST /webhooks/demo -> 202 {"status":"accepted","event_id":"1"} (event_id=1)
+OK: event 1 is processed
+OK: order order-20261220164745-3020911 created exactly once (paid|1999)
+OK: outbound delivery 1 delivered on attempt 1
+OK: mock-provider received the delivery with a valid X-Webhook-Signature (HTTP 200)
+
+== 3/7 Duplicate external_id -> 200 duplicate, no extra order, event, job or delivery ==
+Repeat -> 200 {"status":"duplicate"}; counts: events=1 orders=1 deliveries=1 mock_received=1
+OK: duplicate is idempotent
+
+== 4/7 Invalid signature, missing signature and expired timestamp -> 401 ==
+Invalid signature -> 401 {"message":"Invalid signature."}
+Missing signature -> 401 {"message":"Invalid signature."}
+Expired timestamp (now-600s, tolerance 300s) -> 401 {"message":"Invalid or expired timestamp."}
+OK: all unauthenticated requests were rejected with 401 and stored nothing
+
+== 5/7 Failure mode 500 -> 5 attempts with growing intervals -> dead DLQ -> 200 + redrive -> delivered ==
+Attempt history (attempt|status_code|started_at):
+1|500|16:50:26
+2|500|16:50:29
+3|500|16:50:35
+4|500|16:50:45
+5|500|16:51:03
+Observed delay intervals between attempts (seconds): 3,6,10,18
+OK: delivery 2 exhausted 5 attempts with growing intervals and moved to dead (DLQ)
+Outbound delivery 2 queued for redrive.
+OK: delivery 2 redriven from CLI, delivered with HTTP 200, audited (actor=system), mock count=7
+
+== 6/7 SSRF guard rejects private/loopback URLs through the API ==
+POST /api/endpoints url=http://127.0.0.1:8080/webhook -> 422 {"message":"Host \"127.0.0.1\" is not in SSRF_ALLOWED_HOSTS.","errors":{"url":["Host \"127.0.0.1\" is not in SSRF_ALLOWED_HOSTS."]}}
+POST /api/endpoints url=file:///etc/passwd -> 422 {"message":"URL is malformed.","errors":{"url":["URL is malformed."]}}
+OK: SSRF guard rejected private endpoints with 422; authenticated API lists events (HTTP 200)
+
+== 7/7 Filament admin panel and observability endpoints ==
+OK: admin panel responds (guest -> 302 /admin/login -> 200), /metrics exposes Prometheus counters
+
+Demo completed successfully.
+Admin panel: http://127.0.0.1:18088/admin  (login: admin@example.test / demo-admin-password)
+Demo event: 1, outbound delivery (DLQ + redrive): 2

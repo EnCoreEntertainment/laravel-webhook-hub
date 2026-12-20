@@ -1,0 +1,23 @@
+title = "laravel-webhook-hub gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Demo-only credentials, local compose values and the test APP_KEY"
+regexes = [
+  '''demo-inbound-secret''',
+  '''demo-outbound-secret''',
+  '''demo-admin-password''',
+  '''base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=''',
+  '''POSTGRES_PASSWORD:\s*webhook''',
+  '''DB_PASSWORD=webhook''',
+  '''DB_PASSWORD:\s*webhook''',
+  '''DB_USERNAME:\s*webhook''',
+  '''ADMIN_PASSWORD[=:]\s*["']?demo-admin-password''',
+  '''DEMO_INBOUND_SECRET[=:]\s*["']?demo-inbound-secret''',
+  '''DEMO_OUTBOUND_SECRET[=:]\s*["']?demo-outbound-secret''',
+]
+paths = [
+  '''docs/demo\.log''',
+]
